@@ -1,0 +1,1764 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>祝小苏老师生日快乐 · 12月15日专属庆典</title>
+  <!-- 引入 Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- 引入国内高速可访问字体镜像（loli.net / 字节跳动 / 思源字体 CDN 兜底）与本土高质感字体栈 -->
+  <link rel="preconnect" href="https://fonts.loli.net" />
+  <link rel="preconnect" href="https://gstatic.loli.net" crossorigin />
+  <link href="https://fonts.loli.net/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Noto Serif SC"', '"Source Han Serif SC"', '"Songti SC"', '"STSong"', '"SimSun"', 'serif'],
+            calligraphy: ['"Ma Shan Zheng"', '"Kaiti SC"', '"STKaiti"', '"KaiTi"', '"FangSong"', 'cursive'],
+            sans: ['"Plus Jakarta Sans"', '"PingFang SC"', '"Hiragino Sans GB"', '"Microsoft YaHei"', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            cream: '#FFFDF8',
+            warmGold: '#D99B26',
+            softRose: '#F4A6A6',
+            deepNight: '#1C1926',
+            twilight: '#2B2438',
+          },
+          animation: {
+            'float-slow': 'float 12s ease-in-out infinite',
+            'float-delayed': 'float 14s ease-in-out 4s infinite',
+            'pulse-glow': 'pulseGlow 6s ease-in-out infinite',
+            'flicker': 'flicker 0.36s infinite alternate',
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-12px)' },
+            },
+            pulseGlow: {
+              '0%, 100%': { boxShadow: '0 0 20px rgba(217, 155, 38, 0.25)' },
+              '50%': { boxShadow: '0 0 38px rgba(217, 155, 38, 0.55)' },
+            },
+            flicker: {
+              '0%': { transform: 'scale(1) rotate(-2deg)', opacity: '0.92' },
+              '100%': { transform: 'scale(1.06) rotate(2deg)', opacity: '1' },
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* 自定义滚动条与基础质感 */
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: radial-gradient(circle at 50% 0%, #FFF7E8 0%, #FFFDF9 42%, #FCEEEF 100%);
+      color: #3A2E28;
+      overflow-x: hidden;
+      transition: background 2.4s ease, color 2.4s ease;
+    }
+
+    /* 生日盛典星夜暖光模式 */
+    body.celebration-mode {
+      background: radial-gradient(circle at 50% 15%, #372948 0%, #1F192E 55%, #130F1D 100%);
+      color: #FDF8F2;
+    }
+
+    /* 玻璃拟态卡片 */
+    .glass-card {
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(217, 155, 38, 0.25);
+      box-shadow: 0 12px 35px -10px rgba(138, 92, 46, 0.12);
+      transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    body.celebration-mode .glass-card {
+      background: rgba(43, 36, 56, 0.68);
+      border: 1px solid rgba(251, 207, 125, 0.32);
+      box-shadow: 0 16px 40px -8px rgba(0, 0, 0, 0.45);
+    }
+
+    /* 渐变流光金字 */
+    .gold-gradient-text {
+      background: linear-gradient(135deg, #B87A14 0%, #E6A935 45%, #C97A63 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    body.celebration-mode .gold-gradient-text {
+      background: linear-gradient(135deg, #FFE29A 0%, #F7B955 50%, #F69EA8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* 火焰与袅袅青烟动画 */
+    .candle-flame {
+      background: radial-gradient(ellipse at bottom, #FFFDF5 0%, #FFD54F 45%, #FF7043 85%, transparent 100%);
+      border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;
+      box-shadow: 0 0 16px #FFB300, 0 0 32px rgba(255, 160, 0, 0.7);
+      transform-origin: bottom center;
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .candle-flame.blown-out {
+      animation: none !important;
+      opacity: 0 !important;
+      transform: scale(0) translateY(-10px) !important;
+      pointer-events: none;
+    }
+
+    @keyframes smokeRise {
+      0% {
+        opacity: 0.75;
+        transform: translateY(0) scale(0.8) translateX(0);
+      }
+      50% {
+        opacity: 0.45;
+        transform: translateY(-28px) scale(1.4) translateX(6px);
+      }
+      100% {
+        opacity: 0;
+        transform: translateY(-58px) scale(2.1) translateX(-5px);
+      }
+    }
+
+    .smoke-puff {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      border-radius: 9999px;
+      background: rgba(200, 200, 210, 0.7);
+      filter: blur(3px);
+      animation: smokeRise 4.8s ease-out forwards;
+    }
+
+    /* 便利贴轻微旋转与悬停效果 */
+    .sticky-note {
+      transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.6s ease;
+    }
+    .sticky-note:hover {
+      transform: translateY(-6px) rotate(0deg) scale(1.02) !important;
+      box-shadow: 0 18px 30px -10px rgba(80, 50, 20, 0.2);
+      z-index: 10;
+    }
+
+    /* 礼物盒摇晃微动 */
+    @keyframes giftWiggle {
+      0%, 100% { transform: rotate(0deg); }
+      20% { transform: rotate(-4deg); }
+      40% { transform: rotate(4deg); }
+      60% { transform: rotate(-2deg); }
+      80% { transform: rotate(2deg); }
+    }
+    .gift-box:hover .gift-icon-wrap {
+      animation: giftWiggle 1.6s ease-in-out infinite;
+    }
+
+    /* 已拆开盲盒状态卡片样式 */
+    .gift-box.opened {
+      background: linear-gradient(145deg, rgba(255, 250, 235, 0.96) 0%, rgba(255, 238, 242, 0.94) 100%) !important;
+      border-color: rgba(217, 155, 38, 0.65) !important;
+      box-shadow: 0 14px 32px -8px rgba(217, 155, 38, 0.25);
+    }
+
+    body.celebration-mode .gift-box.opened {
+      background: linear-gradient(145deg, rgba(64, 49, 82, 0.92) 0%, rgba(44, 34, 58, 0.92) 100%) !important;
+      border-color: rgba(251, 207, 125, 0.6) !important;
+      box-shadow: 0 14px 32px -8px rgba(251, 191, 36, 0.22);
+    }
+
+    .gift-box.opened:hover .gift-icon-wrap {
+      animation: none;
+    }
+
+    @keyframes boxRevealPop {
+      0% { opacity: 0; transform: scale(0.92) translateY(8px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .gift-reveal-content {
+      animation: boxRevealPop 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Apple Keynote 发布会开场舞台动效 */
+    #keynote-overlay {
+      background: radial-gradient(circle at 50% 35%, #1d1d24 0%, #09090c 72%, #000000 100%);
+      transition: opacity 1.7s cubic-bezier(0.22, 1, 0.36, 1), visibility 1.7s ease;
+    }
+
+    #keynote-overlay.keynote-hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .apple-rainbow-text {
+      background: linear-gradient(90deg, #60a5fa 0%, #c084fc 30%, #f472b6 62%, #fb923c 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    @keyframes keynotePopIn {
+      0% { opacity: 0; transform: translateY(22px) scale(0.94); filter: blur(6px); }
+      100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+    }
+
+    .animate-keynote-in {
+      animation: keynotePopIn 1.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes headShake {
+      0%, 100% { transform: translateX(0) rotate(0deg); }
+      15% { transform: translateX(-12px) rotate(-3deg); }
+      30% { transform: translateX(10px) rotate(3deg); }
+      45% { transform: translateX(-8px) rotate(-2deg); }
+      60% { transform: translateX(6px) rotate(2deg); }
+      75% { transform: translateX(-3px) rotate(-1deg); }
+    }
+
+    .animate-no-shake {
+      animation: headShake 1.3s ease-in-out;
+    }
+
+    @keyframes strikeDraw {
+      0% { width: 0%; opacity: 0.4; }
+      100% { width: 108%; opacity: 1; }
+    }
+
+    .strike-line {
+      animation: strikeDraw 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes stampSlam {
+      0% { opacity: 0; transform: scale(2.2) rotate(-14deg); }
+      70% { opacity: 1; transform: scale(0.95) rotate(-6deg); }
+      100% { opacity: 1; transform: scale(1) rotate(-6deg); }
+    }
+
+    .animate-stamp {
+      animation: stampSlam 0.84s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen font-serif selection:bg-amber-200 selection:text-amber-950 relative">
+
+  <!-- Apple Keynote 特别发布会俏皮开场遮罩层 -->
+  <div id="keynote-overlay" class="fixed inset-0 z-50 flex flex-col items-center justify-between px-6 py-8 text-white select-none overflow-hidden">
+    <!-- 顶部发布会状态栏 -->
+    <div class="w-full max-w-5xl flex items-center justify-between text-xs sm:text-sm font-sans text-zinc-400">
+      <div class="flex items-center gap-2">
+        <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        <span class="tracking-widest uppercase font-semibold text-zinc-200">Duo Duo Park · 小苏老师特别发布会</span>
+      </div>
+      <button id="skip-keynote-btn" type="button"
+        class="px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-zinc-200 border border-white/15 transition active:scale-95">
+        跳过开场 · 直达派对 ➔
+      </button>
+    </div>
+
+    <!-- 中央发布会大屏舞台 -->
+    <div id="keynote-stage" class="relative max-w-3xl w-full flex-1 flex flex-col items-center justify-center text-center my-4">
+      <!-- 舞台顶部聚光灯锥 -->
+      <div class="absolute -top-16 w-80 h-80 rounded-full bg-indigo-500/15 blur-3xl pointer-events-none"></div>
+
+      <!-- Slide 1: Good morning 开场 -->
+      <div id="kn-slide-1" class="keynote-slide space-y-5">
+        <div class="text-5xl sm:text-6xl mb-2">🍏✨</div>
+        <p class="font-sans text-sm sm:text-base tracking-[0.25em] uppercase text-zinc-400">Special Event · Dec 15</p>
+        <h2 class="font-sans text-4xl sm:text-6xl md:text-7xl font-bold tracking-tight apple-rainbow-text">
+          Good morning!
+        </h2>
+        <p class="text-base sm:text-xl text-zinc-300 max-w-xl mx-auto leading-relaxed">
+          欢迎来到 <span class="text-white font-semibold">小苏老师</span> 年度特别发布会。<br/>
+          今天，我们要发布一款跨时代的全新版本……
+        </p>
+      </div>
+
+      <!-- Slide 2 & 3: "31岁？" -> "No, no, no... 是永远的 18 岁！" -->
+      <div id="kn-slide-2" class="keynote-slide hidden space-y-6">
+        <p id="kn-prompt-text" class="font-sans text-lg sm:text-2xl text-zinc-300 font-medium">
+          系统后台检测到，今天小苏老师即将升级到——
+        </p>
+
+        <!-- 31岁 悬念大字与划线容器 -->
+        <div id="age-31-wrapper" class="relative inline-block mx-auto py-2 px-6">
+          <span id="age-31-text" class="font-sans text-6xl sm:text-8xl md:text-9xl font-extrabold tracking-tighter text-white transition-colors duration-300">
+            31 岁？
+          </span>
+          <!-- 红色/金色划掉横线 -->
+          <div id="age-31-strike" class="hidden strike-line absolute left-[-4%] top-1/2 -translate-y-1/2 h-2 sm:h-3 bg-gradient-to-r from-rose-500 via-amber-400 to-rose-500 rounded-full shadow-[0_0_20px_rgba(244,63,94,0.9)]"></div>
+          <!-- 驳回印章 -->
+          <div id="age-31-stamp" class="hidden animate-stamp absolute -top-4 -right-6 sm:-right-12 px-3 py-1 rounded-lg border-2 border-rose-400 bg-rose-950/90 text-rose-300 font-sans text-xs sm:text-sm font-extrabold tracking-wider shadow-lg">
+            严重 BUG · 已驳回
+          </div>
+        </div>
+
+        <!-- Tim Cook 摆手吐槽台词 -->
+        <div id="cook-nonono-box" class="hidden space-y-2 max-w-lg mx-auto">
+          <p class="font-sans text-2xl sm:text-3xl font-bold text-amber-300">
+            “No, no, no... 🙅‍♂️”
+          </p>
+          <p class="text-sm sm:text-base text-zinc-300 leading-relaxed">
+            我们的法务、审美以及全体同事一致认为：这个数字存在严重显示错误！<br/>
+            在经过 <span class="text-amber-300 font-semibold">超强最强大脑与逆天高智商引擎</span> 重新校准后……
+          </p>
+        </div>
+      </div>
+
+      <!-- Slide 4: One more thing -> 永远的 18 岁！ -->
+      <div id="kn-slide-3" class="keynote-slide hidden space-y-5">
+        <p class="font-sans text-base sm:text-xl tracking-widest uppercase text-amber-300/90 font-semibold">
+          One more thing...
+        </p>
+        <div class="py-2">
+          <h2 class="font-sans text-5xl sm:text-7xl md:text-8xl font-black tracking-tight gold-gradient-text drop-shadow-[0_0_35px_rgba(251,191,36,0.45)]">
+            永远的 18 岁！🎉
+          </h2>
+        </div>
+        <div class="inline-flex flex-wrap items-center justify-center gap-2 sm:gap-3 px-4 py-2 rounded-full bg-white/10 border border-amber-300/30 text-xs sm:text-sm font-sans text-amber-100">
+          <span>✨ Pro Max 级颜值</span>
+          <span>•</span>
+          <span>🚀 Ultra 级业务实力</span>
+          <span>•</span>
+          <span>🍰 零卡路里快乐续航</span>
+        </div>
+        <div class="pt-4">
+          <button id="enter-party-btn" type="button"
+            class="px-7 py-3.5 rounded-full font-sans text-sm sm:text-base font-bold bg-gradient-to-r from-amber-400 via-orange-400 to-rose-500 text-zinc-950 shadow-[0_0_30px_rgba(251,191,36,0.5)] hover:scale-105 transition active:scale-95">
+            🎂 进入小苏老师 18 岁生日派对
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 底部进度指示器与点击下一步提示 -->
+    <div class="w-full max-w-md flex flex-col items-center gap-3">
+      <div class="flex items-center gap-2">
+        <span id="kn-dot-0" class="w-6 h-1.5 rounded-full bg-white transition-all duration-300"></span>
+        <span id="kn-dot-1" class="w-2 h-1.5 rounded-full bg-white/30 transition-all duration-300"></span>
+        <span id="kn-dot-2" class="w-2 h-1.5 rounded-full bg-white/30 transition-all duration-300"></span>
+        <span id="kn-dot-3" class="w-2 h-1.5 rounded-full bg-white/30 transition-all duration-300"></span>
+      </div>
+      <p id="kn-footer-tip" class="text-xs font-sans text-zinc-400">
+        正在自动演示发布会 · 点击舞台任意处可加速推进 ✨
+      </p>
+    </div>
+  </div>
+
+  <!-- 全屏烟花与飘落粒子 Canvas（提升层级至 z-[60]，让发布会揭晓 18 岁时烟花也能在幕布上方绚烂绽放） -->
+  <canvas id="fx-canvas" class="fixed inset-0 pointer-events-none z-[60]"></canvas>
+
+  <!-- 顶部悬浮工具栏（音乐盒开关 + 生日盛典模式切换 + 重播发布会开场） -->
+  <header class="sticky top-0 z-30 backdrop-blur-md bg-white/60 dark:bg-black/20 border-b border-amber-500/15 transition-colors">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5">
+        <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-gradient-to-br from-amber-400 to-rose-400 text-white shadow-md text-lg">
+          🎂
+        </span>
+        <div>
+          <span class="font-bold text-base sm:text-lg tracking-wide gold-gradient-text">致永远18岁的小苏老师 · 12.15 生日快乐</span>
+          <p class="text-[11px] opacity-70 hidden sm:block">点击页面任意空白处皆可绽放烟花 ✨</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- 重播苹果发布会开场彩蛋 -->
+        <button id="replay-keynote-btn" type="button"
+          class="inline-flex items-center gap-1 px-3 py-2 rounded-full text-xs sm:text-sm font-sans font-semibold bg-zinc-900 text-amber-200 hover:bg-zinc-800 border border-amber-400/30 shadow-sm transition active:scale-95">
+          <span>🍏</span>
+          <span>重播“18岁”发布会</span>
+        </button>
+
+        <!-- 八音盒音乐按钮 -->
+        <button id="music-toggle-btn" type="button"
+          class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs sm:text-sm font-sans font-semibold bg-amber-100/90 text-amber-900 hover:bg-amber-200 border border-amber-300/60 shadow-sm transition active:scale-95">
+          <span id="music-icon">🎵</span>
+          <span id="music-label">八音盒旋律</span>
+        </button>
+
+        <!-- 预览生日盛典模式按钮 -->
+        <button id="celebration-toggle-btn" type="button"
+          class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs sm:text-sm font-sans font-semibold bg-gradient-to-r from-amber-500 to-rose-400 text-white hover:opacity-95 shadow-md transition active:scale-95">
+          <span>✨</span>
+          <span id="celebration-btn-text">预览生日盛典模式</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 主体容器 -->
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 pt-8 pb-24 space-y-16 relative z-10">
+
+    <!-- 1. Hero 区域 & 北京时间 12月15日实时倒计时 -->
+    <section class="text-center space-y-7 pt-2">
+      <!-- 顶部徽章 -->
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-card text-xs sm:text-sm font-sans tracking-wider text-amber-800 dark:text-amber-200 animate-float-slow">
+        <span>🥂</span>
+        <span>官方认证 · 小苏老师永远 18 岁</span>
+        <span>✨</span>
+      </div>
+
+      <!-- 主标题 -->
+      <div class="space-y-3">
+        <h1 class="font-calligraphy text-5xl sm:text-7xl md:text-8xl tracking-wider gold-gradient-text drop-shadow-sm leading-tight">
+          祝小苏老师生日快乐
+        </h1>
+        <p class="max-w-2xl mx-auto text-sm sm:text-lg opacity-85 leading-relaxed px-2">
+          31岁？No, no, no——今天是小苏老师 <strong>18 岁（第 N 季）</strong> 的闪耀新篇！愿新的一岁需求一遍过、准点下班常相伴，永远少年感满满！
+        </p>
+      </div>
+
+      <!-- 北京时间 12月15日倒计时卡片 -->
+      <div id="countdown-card" class="glass-card rounded-3xl p-6 sm:p-8 max-w-3xl mx-auto animate-pulse-glow relative overflow-hidden">
+        <!-- 装饰角标 -->
+        <div class="absolute -top-10 -right-10 w-32 h-32 rounded-full bg-amber-400/15 blur-2xl pointer-events-none"></div>
+        <div class="absolute -bottom-10 -left-10 w-32 h-32 rounded-full bg-rose-400/15 blur-2xl pointer-events-none"></div>
+
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-2 text-xs sm:text-sm font-sans opacity-80 mb-5">
+          <span class="px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-700 dark:text-amber-300 font-semibold">
+            北京时间 (UTC+8)
+          </span>
+          <span id="countdown-subtitle">距离 <strong id="target-year-label">2026</strong> 年 12 月 15 日小苏老师生日还有</span>
+        </div>
+
+        <!-- 倒计时数字网格 -->
+        <div id="countdown-grid" class="grid grid-cols-4 gap-3 sm:gap-5 max-w-xl mx-auto">
+          <div class="rounded-2xl bg-gradient-to-b from-amber-500/10 to-rose-500/10 border border-amber-500/20 py-3.5 sm:py-5 px-2">
+            <div id="cd-days" class="font-sans text-3xl sm:text-5xl font-bold gold-gradient-text tabular-nums">00</div>
+            <div class="text-xs sm:text-sm opacity-75 mt-1">天</div>
+          </div>
+          <div class="rounded-2xl bg-gradient-to-b from-amber-500/10 to-rose-500/10 border border-amber-500/20 py-3.5 sm:py-5 px-2">
+            <div id="cd-hours" class="font-sans text-3xl sm:text-5xl font-bold gold-gradient-text tabular-nums">00</div>
+            <div class="text-xs sm:text-sm opacity-75 mt-1">时</div>
+          </div>
+          <div class="rounded-2xl bg-gradient-to-b from-amber-500/10 to-rose-500/10 border border-amber-500/20 py-3.5 sm:py-5 px-2">
+            <div id="cd-minutes" class="font-sans text-3xl sm:text-5xl font-bold gold-gradient-text tabular-nums">00</div>
+            <div class="text-xs sm:text-sm opacity-75 mt-1">分</div>
+          </div>
+          <div class="rounded-2xl bg-gradient-to-b from-amber-500/10 to-rose-500/10 border border-amber-500/20 py-3.5 sm:py-5 px-2">
+            <div id="cd-seconds" class="font-sans text-3xl sm:text-5xl font-bold gold-gradient-text tabular-nums">00</div>
+            <div class="text-xs sm:text-sm opacity-75 mt-1">秒</div>
+          </div>
+        </div>
+
+        <!-- 生日当天专属横幅（12月15日当天自动展示） -->
+        <div id="birthday-today-banner" class="hidden py-4 space-y-2">
+          <div class="text-2xl sm:text-4xl font-bold gold-gradient-text animate-bounce">
+            🎉 今天就是小苏老师的生日！生日快乐！ 🎉
+          </div>
+          <p class="text-sm sm:text-base opacity-85">
+            北京时间 12 月 15 日 · 全场礼花已为你点亮，愿小苏老师升职加薪、快乐加倍、万事皆胜意！
+          </p>
+        </div>
+
+        <!-- 快捷庆祝按钮 -->
+        <div class="mt-6 flex flex-wrap items-center justify-center gap-3">
+          <button id="fireworks-burst-btn" type="button"
+            class="px-5 py-2.5 rounded-full font-sans text-sm font-semibold bg-gradient-to-r from-amber-500 via-orange-400 to-rose-500 text-white shadow-lg hover:shadow-amber-500/30 hover:-translate-y-0.5 transition active:scale-95">
+            🎆 放烟花庆祝
+          </button>
+          <a href="#cake-section"
+            class="px-5 py-2.5 rounded-full font-sans text-sm font-semibold glass-card hover:border-amber-400 transition">
+            🕯️ 去吹蜡烛许愿
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. 吹蜡烛许愿互动区 -->
+    <section id="cake-section" class="glass-card rounded-3xl p-6 sm:p-10 text-center relative overflow-hidden">
+      <div class="max-w-xl mx-auto space-y-3 mb-6">
+        <span class="inline-block px-3 py-1 rounded-full text-xs font-sans font-semibold bg-rose-500/15 text-rose-600 dark:text-rose-300">
+          仪式感互动 · 许下心愿
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-bold">为小苏老师点亮生日烛光</h2>
+        <p id="cake-hint" class="text-sm sm:text-base opacity-80">
+          默念你的生日愿望，点击蜡烛或下方按钮吹灭烛火（也可开启麦克风对着手机/电脑吹气哦~）
+        </p>
+      </div>
+
+      <!-- 精美多层 CSS 生日蛋糕舞台 -->
+      <div class="relative mx-auto w-72 sm:w-80 h-72 flex flex-col items-center justify-end pb-4 select-none">
+        <!-- 顶部氛围光晕 -->
+        <div id="cake-halo" class="absolute top-6 w-56 h-56 rounded-full bg-amber-300/25 blur-2xl transition-opacity duration-700 pointer-events-none"></div>
+
+        <!-- 蜡烛组 (3根数字/祝福蜡烛：1、2、15 意象化三支暖金蜡烛) -->
+        <div id="candles-container" class="relative z-20 flex items-end justify-center gap-7 mb-[-4px] cursor-pointer" title="点击吹灭蜡烛">
+          <!-- 蜡烛 1 -->
+          <div class="candle-unit flex flex-col items-center relative" data-index="0">
+            <div class="smoke-anchor relative w-4 h-4"></div>
+            <div class="candle-flame w-4 h-6 animate-flicker mb-0.5"></div>
+            <div class="w-0.5 h-2 bg-amber-950"></div>
+            <div class="w-3.5 h-12 rounded-t-md bg-gradient-to-b from-rose-200 via-rose-300 to-rose-400 border border-white/60 shadow-sm relative overflow-hidden">
+              <div class="w-full h-2 bg-white/40 rotate-12 mt-2"></div>
+              <div class="w-full h-2 bg-white/40 rotate-12 mt-3"></div>
+            </div>
+          </div>
+
+          <!-- 蜡烛 2 (主烛，略高) -->
+          <div class="candle-unit flex flex-col items-center relative" data-index="1">
+            <div class="smoke-anchor relative w-4 h-4"></div>
+            <div class="candle-flame w-5 h-7 animate-flicker mb-0.5"></div>
+            <div class="w-0.5 h-2.5 bg-amber-950"></div>
+            <div class="w-4 h-16 rounded-t-md bg-gradient-to-b from-amber-200 via-amber-300 to-amber-500 border border-white/70 shadow-sm relative overflow-hidden">
+              <div class="w-full h-2 bg-white/45 -rotate-12 mt-3"></div>
+              <div class="w-full h-2 bg-white/45 -rotate-12 mt-4"></div>
+            </div>
+          </div>
+
+          <!-- 蜡烛 3 -->
+          <div class="candle-unit flex flex-col items-center relative" data-index="2">
+            <div class="smoke-anchor relative w-4 h-4"></div>
+            <div class="candle-flame w-4 h-6 animate-flicker mb-0.5"></div>
+            <div class="w-0.5 h-2 bg-amber-950"></div>
+            <div class="w-3.5 h-12 rounded-t-md bg-gradient-to-b from-rose-200 via-rose-300 to-rose-400 border border-white/60 shadow-sm relative overflow-hidden">
+              <div class="w-full h-2 bg-white/40 rotate-12 mt-2"></div>
+              <div class="w-full h-2 bg-white/40 rotate-12 mt-3"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 蛋糕上层 -->
+        <div class="relative z-10 w-44 h-16 rounded-t-2xl bg-gradient-to-b from-[#FFFDF9] to-[#FDEBD3] border-x border-t border-amber-200/80 shadow-md flex flex-col justify-between overflow-hidden">
+          <!-- 奶油波浪滴落效果 -->
+          <div class="flex justify-around w-full">
+            <span class="w-6 h-4 rounded-b-full bg-rose-300/80"></span>
+            <span class="w-7 h-5 rounded-b-full bg-rose-300/80"></span>
+            <span class="w-6 h-3.5 rounded-b-full bg-rose-300/80"></span>
+            <span class="w-7 h-5 rounded-b-full bg-rose-300/80"></span>
+            <span class="w-6 h-4 rounded-b-full bg-rose-300/80"></span>
+          </div>
+          <div class="text-[11px] font-bold tracking-widest text-amber-800/80 pb-1.5">
+            ✨ 神仙队友 ✨
+          </div>
+        </div>
+
+        <!-- 蛋糕下层 -->
+        <div class="relative z-10 w-64 h-20 rounded-t-2xl rounded-b-lg bg-gradient-to-b from-[#FCE1E4] via-[#F9C6C9] to-[#F3A8B0] border border-rose-200/80 shadow-lg flex flex-col justify-between overflow-hidden">
+          <!-- 奶油波浪边 -->
+          <div class="flex justify-around w-full">
+            <span class="w-8 h-4 rounded-b-full bg-[#FFFDF9]"></span>
+            <span class="w-8 h-5 rounded-b-full bg-[#FFFDF9]"></span>
+            <span class="w-8 h-4 rounded-b-full bg-[#FFFDF9]"></span>
+            <span class="w-8 h-5 rounded-b-full bg-[#FFFDF9]"></span>
+            <span class="w-8 h-4 rounded-b-full bg-[#FFFDF9]"></span>
+            <span class="w-8 h-5 rounded-b-full bg-[#FFFDF9]"></span>
+          </div>
+          <!-- 金色腰带装饰 -->
+          <div class="w-full py-1 bg-gradient-to-r from-amber-300/60 via-amber-200/90 to-amber-300/60 text-xs font-bold text-amber-950 tracking-widest">
+            小苏老师 · 生日快乐
+          </div>
+          <div class="h-1.5 bg-rose-400/40"></div>
+        </div>
+
+        <!-- 瓷白金边蛋糕托盘 -->
+        <div class="w-72 sm:w-80 h-4 rounded-full bg-gradient-to-r from-amber-200 via-white to-amber-200 shadow-md border border-amber-300/70"></div>
+        <div class="w-28 h-3 bg-gradient-to-b from-amber-200 to-amber-400/70 rounded-b-xl shadow-inner"></div>
+      </div>
+
+      <!-- 吹蜡烛控制按钮组 -->
+      <div class="mt-4 flex flex-wrap items-center justify-center gap-3">
+        <button id="blow-candles-btn" type="button"
+          class="px-6 py-3 rounded-full font-sans text-sm font-semibold bg-gradient-to-r from-rose-400 to-amber-500 text-white shadow-lg hover:shadow-rose-400/30 hover:-translate-y-0.5 transition active:scale-95">
+          🌬️ 吹灭蜡烛许愿
+        </button>
+
+        <button id="mic-blow-btn" type="button"
+          class="px-4 py-3 rounded-full font-sans text-xs sm:text-sm font-semibold glass-card hover:border-amber-400 transition">
+          🎙️ 开启吹气感应彩蛋
+        </button>
+
+        <button id="relight-candles-btn" type="button"
+          class="hidden px-5 py-3 rounded-full font-sans text-sm font-semibold glass-card hover:border-amber-400 transition">
+          🔥 重新点燃蜡烛
+        </button>
+      </div>
+      <p id="mic-status" class="mt-2.5 text-xs font-sans opacity-70 min-h-[18px]"></p>
+    </section>
+
+    <!-- 3. 拆礼物盲盒 / 专属祝福签 -->
+    <section class="space-y-6">
+      <div class="text-center space-y-2">
+        <span id="gift-progress-badge" class="inline-block px-3 py-1 rounded-full text-xs font-sans font-semibold bg-amber-500/15 text-amber-700 dark:text-amber-300">
+          惊喜盲盒 · 已拆开 0 / 4
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-bold">送给小苏老师的四重职场 & 生活好运签</h2>
+        <p class="text-sm sm:text-base opacity-80">轻点礼盒即可拆开盲盒，解锁并展示小伙伴们为你准备的专属好运 buff</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <!-- 礼盒 1 -->
+        <button type="button" class="gift-box glass-card rounded-3xl p-6 text-center flex flex-col items-center justify-between min-h-[245px] hover:border-amber-400 group cursor-pointer relative overflow-hidden"
+          data-box-name="一号好运盲盒"
+          data-closed-icon="🎁"
+          data-opened-icon="💰"
+          data-title="升职加薪签 💰"
+          data-poem="KPI 轻松拿捏，奖金翻倍落袋，事业一路开挂！"
+          data-desc="祝小苏老师新的一岁灵感爆棚、实力出圈，每一次付出都有超预期回报，工资卡数字节节攀升！">
+          <div class="gift-closed-view w-full flex-1 flex flex-col items-center justify-between">
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-sans bg-amber-500/10 text-amber-700 dark:text-amber-300">未拆封</span>
+            <div class="gift-icon-wrap text-5xl my-2 transition-transform">🎁</div>
+            <div class="space-y-1">
+              <div class="font-bold text-lg group-hover:text-amber-600 dark:group-hover:text-amber-300 transition">一号好运盲盒</div>
+              <div class="text-xs font-sans opacity-70">点击拆开祝福签 ✨</div>
+            </div>
+          </div>
+          <div class="gift-opened-view hidden w-full flex-1 flex-col items-center justify-between text-center gift-reveal-content">
+            <div class="w-full flex items-center justify-between text-[11px] font-sans">
+              <span class="px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-800 dark:text-amber-200 font-semibold">已拆开 ✨</span>
+              <span class="opacity-60">一号盲盒</span>
+            </div>
+            <div class="my-1.5 space-y-1">
+              <div class="text-3xl">💰</div>
+              <div class="font-bold text-base sm:text-lg text-amber-700 dark:text-amber-300">升职加薪签</div>
+              <p class="text-xs font-semibold text-rose-600 dark:text-rose-300 leading-snug">“KPI 轻松拿捏，奖金翻倍落袋，事业一路开挂！”</p>
+            </div>
+            <p class="text-[11px] opacity-80 leading-relaxed line-clamp-3">
+              祝小苏老师新的一岁灵感爆棚、实力出圈，每一次付出都有超预期回报，工资卡数字节节攀升！
+            </p>
+          </div>
+        </button>
+
+        <!-- 礼盒 2 -->
+        <button type="button" class="gift-box glass-card rounded-3xl p-6 text-center flex flex-col items-center justify-between min-h-[245px] hover:border-rose-400 group cursor-pointer relative overflow-hidden"
+          data-box-name="二号好运盲盒"
+          data-closed-icon="🎀"
+          data-opened-icon="☕"
+          data-title="准点下班签 ☕"
+          data-poem="需求一遍过，永不加班，快乐摸鱼每一天！"
+          data-desc="愿小苏老师在新的一岁远离一切突发状况与无意义内耗，每天都能踩点下班，拥有大把属于自己的悠闲时光！">
+          <div class="gift-closed-view w-full flex-1 flex flex-col items-center justify-between">
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-sans bg-rose-500/10 text-rose-600 dark:text-rose-300">未拆封</span>
+            <div class="gift-icon-wrap text-5xl my-2 transition-transform">🎀</div>
+            <div class="space-y-1">
+              <div class="font-bold text-lg group-hover:text-rose-500 dark:group-hover:text-rose-300 transition">二号好运盲盒</div>
+              <div class="text-xs font-sans opacity-70">点击拆开祝福签 ✨</div>
+            </div>
+          </div>
+          <div class="gift-opened-view hidden w-full flex-1 flex-col items-center justify-between text-center gift-reveal-content">
+            <div class="w-full flex items-center justify-between text-[11px] font-sans">
+              <span class="px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-700 dark:text-rose-200 font-semibold">已拆开 ✨</span>
+              <span class="opacity-60">二号盲盒</span>
+            </div>
+            <div class="my-1.5 space-y-1">
+              <div class="text-3xl">☕</div>
+              <div class="font-bold text-base sm:text-lg text-rose-600 dark:text-rose-300">准点下班签</div>
+              <p class="text-xs font-semibold text-amber-700 dark:text-amber-300 leading-snug">“需求一遍过，永不加班，快乐摸鱼每一天！”</p>
+            </div>
+            <p class="text-[11px] opacity-80 leading-relaxed line-clamp-3">
+              愿小苏老师在新的一岁远离一切突发状况与无意义内耗，每天都能踩点下班，拥有大把属于自己的悠闲时光！
+            </p>
+          </div>
+        </button>
+
+        <!-- 礼盒 3 -->
+        <button type="button" class="gift-box glass-card rounded-3xl p-6 text-center flex flex-col items-center justify-between min-h-[245px] hover:border-amber-400 group cursor-pointer relative overflow-hidden"
+          data-box-name="三号好运盲盒"
+          data-closed-icon="💝"
+          data-opened-icon="🍰"
+          data-title="吃喝不胖签 🍰"
+          data-poem="奶茶甜品随便炫，熬夜也有好气色，元气满满！"
+          data-desc="愿小苏老师永远保持对生活的热爱与好奇，吃嘛嘛香、睡眠超稳，颜值与活力双双在线，天天都有好心情！">
+          <div class="gift-closed-view w-full flex-1 flex flex-col items-center justify-between">
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-sans bg-amber-500/10 text-amber-700 dark:text-amber-300">未拆封</span>
+            <div class="gift-icon-wrap text-5xl my-2 transition-transform">💝</div>
+            <div class="space-y-1">
+              <div class="font-bold text-lg group-hover:text-amber-600 dark:group-hover:text-amber-300 transition">三号好运盲盒</div>
+              <div class="text-xs font-sans opacity-70">点击拆开祝福签 ✨</div>
+            </div>
+          </div>
+          <div class="gift-opened-view hidden w-full flex-1 flex-col items-center justify-between text-center gift-reveal-content">
+            <div class="w-full flex items-center justify-between text-[11px] font-sans">
+              <span class="px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-800 dark:text-amber-200 font-semibold">已拆开 ✨</span>
+              <span class="opacity-60">三号盲盒</span>
+            </div>
+            <div class="my-1.5 space-y-1">
+              <div class="text-3xl">🍰</div>
+              <div class="font-bold text-base sm:text-lg text-amber-700 dark:text-amber-300">吃喝不胖签</div>
+              <p class="text-xs font-semibold text-rose-600 dark:text-rose-300 leading-snug">“奶茶甜品随便炫，熬夜也有好气色，元气满满！”</p>
+            </div>
+            <p class="text-[11px] opacity-80 leading-relaxed line-clamp-3">
+              愿小苏老师永远保持对生活的热爱与好奇，吃嘛嘛香、睡眠超稳，颜值与活力双双在线，天天都有好心情！
+            </p>
+          </div>
+        </button>
+
+        <!-- 礼盒 4 -->
+        <button type="button" class="gift-box glass-card rounded-3xl p-6 text-center flex flex-col items-center justify-between min-h-[245px] hover:border-rose-400 group cursor-pointer relative overflow-hidden"
+          data-box-name="四号好运盲盒"
+          data-closed-icon="🎊"
+          data-opened-icon="🌟"
+          data-title="超级锦鲤签 🌟"
+          data-poem="所求皆如愿，所行化坦途，多喜乐，长安宁。"
+          data-desc="在 12 月 15 日这个特别的日子里，愿所有美好与幸运都奔向小苏老师，抽奖必中、出门绿灯、万事皆胜意！">
+          <div class="gift-closed-view w-full flex-1 flex flex-col items-center justify-between">
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-sans bg-rose-500/10 text-rose-600 dark:text-rose-300">未拆封</span>
+            <div class="gift-icon-wrap text-5xl my-2 transition-transform">🎊</div>
+            <div class="space-y-1">
+              <div class="font-bold text-lg group-hover:text-rose-500 dark:group-hover:text-rose-300 transition">四号好运盲盒</div>
+              <div class="text-xs font-sans opacity-70">点击拆开祝福签 ✨</div>
+            </div>
+          </div>
+          <div class="gift-opened-view hidden w-full flex-1 flex-col items-center justify-between text-center gift-reveal-content">
+            <div class="w-full flex items-center justify-between text-[11px] font-sans">
+              <span class="px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-700 dark:text-rose-200 font-semibold">已拆开 ✨</span>
+              <span class="opacity-60">四号盲盒</span>
+            </div>
+            <div class="my-1.5 space-y-1">
+              <div class="text-3xl">🌟</div>
+              <div class="font-bold text-base sm:text-lg text-rose-600 dark:text-rose-300">超级锦鲤签</div>
+              <p class="text-xs font-semibold text-amber-700 dark:text-amber-300 leading-snug">“所求皆如愿，所行化坦途，多喜乐，长安宁。”</p>
+            </div>
+            <p class="text-[11px] opacity-80 leading-relaxed line-clamp-3">
+              在 12 月 15 日这个特别的日子里，愿所有美好与幸运都奔向小苏老师，抽奖必中、出门绿灯、万事皆胜意！
+            </p>
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <!-- 4. 团队伙伴祝福便利贴墙互动区 -->
+    <section class="glass-card rounded-3xl p-6 sm:p-10 space-y-8">
+      <div class="text-center space-y-2">
+        <span class="inline-block px-3 py-1 rounded-full text-xs font-sans font-semibold bg-rose-500/15 text-rose-600 dark:text-rose-300">
+          并肩作战 · 温暖同行
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-bold">小苏老师的生日祝福便利贴墙</h2>
+        <p class="text-sm sm:text-base opacity-80">写下你想对小苏老师说的生日祝福或摸鱼暗号，贴在专属祝福墙上，也可以点亮小红心 ❤️</p>
+      </div>
+
+      <!-- 发布新祝福表单 -->
+      <form id="wish-form" class="max-w-2xl mx-auto rounded-2xl p-4 sm:p-5 bg-amber-500/5 border border-amber-500/20 space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <input id="sender-name" type="text" maxlength="16" placeholder="你的署名（如：工位邻居）"
+            class="sm:col-span-1 px-4 py-2.5 rounded-xl bg-white/90 dark:bg-slate-900/70 border border-amber-500/25 text-sm focus:outline-none focus:ring-2 focus:ring-amber-400" />
+          <input id="wish-content" type="text" maxlength="90" required placeholder="写下给小苏老师的生日祝福吧..."
+            class="sm:col-span-2 px-4 py-2.5 rounded-xl bg-white/90 dark:bg-slate-900/70 border border-amber-500/25 text-sm focus:outline-none focus:ring-2 focus:ring-amber-400" />
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <!-- 便签颜色选择 -->
+          <div class="flex items-center gap-2 text-xs font-sans">
+            <span class="opacity-75">便签纸色：</span>
+            <button type="button" data-color="amber" class="color-swatch w-6 h-6 rounded-full bg-[#FFF3CD] border-2 border-amber-500 shadow-sm scale-110 transition" title="暖阳黄"></button>
+            <button type="button" data-color="rose" class="color-swatch w-6 h-6 rounded-full bg-[#FFE4E8] border-2 border-transparent shadow-sm transition" title="樱花粉"></button>
+            <button type="button" data-color="mint" class="color-swatch w-6 h-6 rounded-full bg-[#E3F6EC] border-2 border-transparent shadow-sm transition" title="青草绿"></button>
+            <button type="button" data-color="lavender" class="color-swatch w-6 h-6 rounded-full bg-[#EFE7FF] border-2 border-transparent shadow-sm transition" title="星梦紫"></button>
+          </div>
+
+          <button type="submit"
+            class="px-5 py-2 rounded-full font-sans text-sm font-semibold bg-gradient-to-r from-amber-500 to-rose-400 text-white shadow hover:opacity-95 transition active:scale-95">
+            📌 贴上祝福墙
+          </button>
+        </div>
+      </form>
+
+      <!-- 便利贴展示网格 -->
+      <div id="wishes-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 pt-2">
+        <!-- 由 JS 渲染内置与新增祝福便签 -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 页脚 -->
+  <footer class="text-center py-8 px-4 border-t border-amber-500/15 text-xs sm:text-sm opacity-75 space-y-1">
+    <p>谨以此页送给超靠谱的伙伴 <strong>小苏老师</strong> · 祝你 12 月 15 日生日快乐！</p>
+    <p class="font-sans text-[11px] opacity-75">并肩同行，快乐加倍 · 愿每一份祝福都化作好运陪伴你</p>
+  </footer>
+
+  <!-- 专属生日贺卡 / 祝福签弹窗 Modal -->
+  <div id="wish-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/55 backdrop-blur-sm">
+    <div class="relative max-w-md w-full rounded-3xl bg-gradient-to-b from-[#FFFDF9] to-[#FFF3E2] text-[#3A2E28] p-7 sm:p-8 shadow-2xl border-2 border-amber-300/80 text-center space-y-4 transform transition-all scale-95 opacity-0" id="wish-modal-box">
+      <button id="close-modal-btn" type="button" aria-label="关闭弹窗"
+        class="absolute top-4 right-4 w-8 h-8 rounded-full bg-amber-100 hover:bg-amber-200 text-amber-900 flex items-center justify-center font-sans font-bold transition">
+        ✕
+      </button>
+
+      <div id="modal-emoji" class="text-5xl animate-bounce">🎂</div>
+      <h3 id="modal-title" class="text-2xl sm:text-3xl font-bold text-amber-800">心愿已送达星河</h3>
+      <p id="modal-poem" class="text-sm font-semibold text-rose-600 bg-rose-50 py-2 px-3 rounded-xl border border-rose-200/70">
+        愿小苏老师岁岁常欢愉，万事皆胜意！
+      </p>
+      <p id="modal-desc" class="text-sm sm:text-base leading-relaxed text-stone-700">
+        烛光熄灭，心愿成真！祝小苏老师生日快乐，工作顺心、升职加薪，每天都有好心情！
+      </p>
+
+      <div class="pt-2">
+        <button id="modal-confirm-btn" type="button"
+          class="px-6 py-2.5 rounded-full font-sans text-sm font-semibold bg-gradient-to-r from-amber-500 to-rose-400 text-white shadow-md hover:opacity-95 transition">
+          收下这份祝福 ✨
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 核心交互与特效脚本 -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* =========================================================================
+       * 0. Apple Keynote 特别发布会俏皮开场动画控制器（31岁 -> No,no,no -> 18岁！）
+       * ========================================================================= */
+      const keynoteOverlay = document.getElementById('keynote-overlay');
+      const keynoteStage = document.getElementById('keynote-stage');
+      const skipKeynoteBtn = document.getElementById('skip-keynote-btn');
+      const enterPartyBtn = document.getElementById('enter-party-btn');
+      const replayKeynoteBtn = document.getElementById('replay-keynote-btn');
+
+      const knSlide1 = document.getElementById('kn-slide-1');
+      const knSlide2 = document.getElementById('kn-slide-2');
+      const knSlide3 = document.getElementById('kn-slide-3');
+      const age31Wrapper = document.getElementById('age-31-wrapper');
+      const age31Text = document.getElementById('age-31-text');
+      const age31Strike = document.getElementById('age-31-strike');
+      const age31Stamp = document.getElementById('age-31-stamp');
+      const cookNononoBox = document.getElementById('cook-nonono-box');
+      const knDots = [
+        document.getElementById('kn-dot-0'),
+        document.getElementById('kn-dot-1'),
+        document.getElementById('kn-dot-2'),
+        document.getElementById('kn-dot-3')
+      ];
+
+      let keynoteStep = 0;
+      let keynoteTimers = [];
+
+      function clearKeynoteTimers() {
+        keynoteTimers.forEach((id) => clearTimeout(id));
+        keynoteTimers = [];
+      }
+
+      function updateKeynoteDots(activeIdx) {
+        knDots.forEach((dot, idx) => {
+          if (!dot) return;
+          if (idx === activeIdx) {
+            dot.classList.remove('w-2', 'bg-white/30');
+            dot.classList.add('w-6', 'bg-white');
+          } else {
+            dot.classList.remove('w-6', 'bg-white');
+            dot.classList.add('w-2', 'bg-white/30');
+          }
+        });
+      }
+
+      /**
+       * 播放清脆的发布会转场提示音（仅当 AudioContext 已激活时柔和发声）
+       */
+      function playKeynoteChime(freq = 587.33, type = 'sine') {
+        if (!audioCtx || audioCtx.state !== 'running') return;
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now);
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(0.09, now + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.45);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 0.5);
+      }
+
+      function renderKeynoteStep(step) {
+        keynoteStep = step;
+        updateKeynoteDots(step);
+
+        if (step === 0) {
+          // 第1幕：Good morning 开场
+          knSlide1.classList.remove('hidden');
+          knSlide1.classList.add('animate-keynote-in');
+          knSlide2.classList.add('hidden');
+          knSlide3.classList.add('hidden');
+          playKeynoteChime(523.25);
+        } else if (step === 1) {
+          // 第2幕：抛出“31岁？”悬念
+          knSlide1.classList.add('hidden');
+          knSlide2.classList.remove('hidden');
+          knSlide2.classList.add('animate-keynote-in');
+          knSlide3.classList.add('hidden');
+
+          age31Text.classList.remove('text-zinc-500');
+          age31Text.classList.add('text-white');
+          age31Strike.classList.add('hidden');
+          age31Stamp.classList.add('hidden');
+          cookNononoBox.classList.add('hidden');
+          age31Wrapper.classList.remove('animate-no-shake');
+          playKeynoteChime(440);
+        } else if (step === 2) {
+          // 第3幕：库克式“No, no, no...”摇头驳回 + 划掉 31 岁
+          knSlide1.classList.add('hidden');
+          knSlide2.classList.remove('hidden');
+          knSlide3.classList.add('hidden');
+
+          age31Text.classList.remove('text-white');
+          age31Text.classList.add('text-zinc-500');
+          age31Strike.classList.remove('hidden');
+          age31Stamp.classList.remove('hidden');
+          cookNononoBox.classList.remove('hidden');
+          cookNononoBox.classList.add('animate-keynote-in');
+
+          age31Wrapper.classList.remove('animate-no-shake');
+          void age31Wrapper.offsetWidth; // 强制重绘触发摇晃动画
+          age31Wrapper.classList.add('animate-no-shake');
+          playKeynoteChime(329.63, 'triangle');
+        } else if (step === 3) {
+          // 第4幕：One more thing... 永远的 18 岁！盛大烟花
+          knSlide1.classList.add('hidden');
+          knSlide2.classList.add('hidden');
+          knSlide3.classList.remove('hidden');
+          knSlide3.classList.add('animate-keynote-in');
+          playKeynoteChime(783.99);
+          if (typeof launchFireworksShow === 'function') {
+            launchFireworksShow(7);
+          }
+        }
+      }
+
+      function startKeynoteSequence() {
+        clearKeynoteTimers();
+        keynoteOverlay.classList.remove('keynote-hidden');
+        renderKeynoteStep(0);
+
+        keynoteTimers.push(setTimeout(() => renderKeynoteStep(1), 4600));
+        keynoteTimers.push(setTimeout(() => renderKeynoteStep(2), 9000));
+        keynoteTimers.push(setTimeout(() => renderKeynoteStep(3), 15200));
+      }
+
+      function finishKeynoteAndEnterParty() {
+        clearKeynoteTimers();
+        keynoteOverlay.classList.add('keynote-hidden');
+        if (typeof launchFireworksShow === 'function') {
+          launchFireworksShow(5);
+        }
+      }
+
+      // 点击发布会舞台可手动快进下一幕，最后一幕点击按钮进入派对
+      keynoteStage.addEventListener('click', (e) => {
+        if (e.target.closest('button')) return;
+        clearKeynoteTimers();
+        if (keynoteStep < 3) {
+          renderKeynoteStep(keynoteStep + 1);
+          if (keynoteStep === 1) {
+            keynoteTimers.push(setTimeout(() => renderKeynoteStep(2), 4400));
+            keynoteTimers.push(setTimeout(() => renderKeynoteStep(3), 10400));
+          } else if (keynoteStep === 2) {
+            keynoteTimers.push(setTimeout(() => renderKeynoteStep(3), 6000));
+          }
+        }
+      });
+
+      skipKeynoteBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        finishKeynoteAndEnterParty();
+      });
+
+      enterPartyBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        finishKeynoteAndEnterParty();
+      });
+
+      replayKeynoteBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        startKeynoteSequence();
+      });
+
+      /* =========================================================================
+       * 1. 北京时间 (UTC+8) 12月15日精准倒计时逻辑
+       * ========================================================================= */
+      const cdDaysEl = document.getElementById('cd-days');
+      const cdHoursEl = document.getElementById('cd-hours');
+      const cdMinutesEl = document.getElementById('cd-minutes');
+      const cdSecondsEl = document.getElementById('cd-seconds');
+      const targetYearLabel = document.getElementById('target-year-label');
+      const countdownGrid = document.getElementById('countdown-grid');
+      const countdownSubtitle = document.getElementById('countdown-subtitle');
+      const birthdayBanner = document.getElementById('birthday-today-banner');
+
+      let autoCelebrationTriggered = false;
+
+      /**
+       * 获取当前北京时间的年、月、日及时间戳信息
+       * 北京时间固定为 UTC+8（无夏令时）
+       */
+      function getBeijingTimeInfo() {
+        const nowUtcMs = Date.now();
+        // 将当前 UTC 时间加上 8 小时，构造一个用于读取北京年月日时分秒的 Date 对象
+        const bjDate = new Date(nowUtcMs + 8 * 3600 * 1000);
+        const bjYear = bjDate.getUTCFullYear();
+        const bjMonth = bjDate.getUTCMonth() + 1; // 1 - 12
+        const bjDay = bjDate.getUTCDate();
+
+        return { nowUtcMs, bjYear, bjMonth, bjDay };
+      }
+
+      function updateCountdown() {
+        const { nowUtcMs, bjYear, bjMonth, bjDay } = getBeijingTimeInfo();
+
+        // 判断当前北京时间是否正好是 12 月 15 日
+        const isBirthdayToday = (bjMonth === 12 && bjDay === 15);
+
+        if (isBirthdayToday) {
+          countdownGrid.classList.add('hidden');
+          countdownSubtitle.textContent = `北京时间 ${bjYear} 年 12 月 15 日`;
+          birthdayBanner.classList.remove('hidden');
+
+          // 首次检测到当天是12月15日，自动开启盛典模式并绽放烟花
+          if (!autoCelebrationTriggered) {
+            autoCelebrationTriggered = true;
+            setCelebrationMode(true);
+            launchFireworksShow(8);
+          }
+          return;
+        } else {
+          countdownGrid.classList.remove('hidden');
+          birthdayBanner.classList.add('hidden');
+        }
+
+        // 计算目标年份：如果已过今年 12月15日（即12月16日及以后），则目标为下一年 12月15日
+        let targetYear = bjYear;
+        if (bjMonth === 12 && bjDay > 15) {
+          targetYear = bjYear + 1;
+        }
+        targetYearLabel.textContent = targetYear;
+
+        // 北京时间 targetYear-12-15 00:00:00 对应的 UTC 时间戳
+        // 北京时间 00:00:00 = 前一天 UTC 16:00:00
+        const targetUtcMs = Date.UTC(targetYear, 11, 15, 0, 0, 0) - 8 * 3600 * 1000;
+        const diffMs = Math.max(0, targetUtcMs - nowUtcMs);
+
+        const totalSeconds = Math.floor(diffMs / 1000);
+        const days = Math.floor(totalSeconds / 86400);
+        const hours = Math.floor((totalSeconds % 86400) / 3600);
+        const minutes = Math.floor((totalSeconds % 3600) / 60);
+        const seconds = totalSeconds % 60;
+
+        cdDaysEl.textContent = String(days).padStart(2, '0');
+        cdHoursEl.textContent = String(hours).padStart(2, '0');
+        cdMinutesEl.textContent = String(minutes).padStart(2, '0');
+        cdSecondsEl.textContent = String(seconds).padStart(2, '0');
+      }
+
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+
+      /* =========================================================================
+       * 2. 生日盛典模式切换（暖昼模式 <-> 星夜暖光礼花模式）
+       * ========================================================================= */
+      const celebrationToggleBtn = document.getElementById('celebration-toggle-btn');
+      const celebrationBtnText = document.getElementById('celebration-btn-text');
+      let isCelebrationMode = false;
+
+      function setCelebrationMode(enable) {
+        isCelebrationMode = enable;
+        if (isCelebrationMode) {
+          document.body.classList.add('celebration-mode');
+          celebrationBtnText.textContent = '退出盛典模式';
+          launchFireworksShow(5);
+        } else {
+          document.body.classList.remove('celebration-mode');
+          celebrationBtnText.textContent = '预览生日盛典模式';
+        }
+      }
+
+      celebrationToggleBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        setCelebrationMode(!isCelebrationMode);
+      });
+
+      /* =========================================================================
+       * 3. 全屏烟花与彩带粒子系统 (HTML5 Canvas)
+       * ========================================================================= */
+      const canvas = document.getElementById('fx-canvas');
+      const ctx = canvas.getContext('2d');
+      let particles = [];
+      let ambientStars = [];
+
+      function resizeCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+      window.addEventListener('resize', resizeCanvas);
+      resizeCanvas();
+
+      // 初始化背景漂浮暖光微粒
+      for (let i = 0; i < 28; i++) {
+        ambientStars.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          r: Math.random() * 2.2 + 0.8,
+          vx: (Math.random() - 0.5) * 0.15,
+          vy: -Math.random() * 0.175 - 0.05,
+          alpha: Math.random() * 0.6 + 0.2,
+          phase: Math.random() * Math.PI * 2
+        });
+      }
+
+      const FIREWORK_COLORS = [
+        '#FFD166', '#FF6B6B', '#F4A261', '#FF9EBB',
+        '#FFE699', '#A0C4FF', '#BDB2FF', '#FFC6FF'
+      ];
+
+      /**
+       * 在指定坐标绽放一朵烟花或彩带
+       */
+      function createFirework(x, y, count = 48) {
+        const baseColor = FIREWORK_COLORS[Math.floor(Math.random() * FIREWORK_COLORS.length)];
+        for (let i = 0; i < count; i++) {
+          const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.25;
+          const speed = Math.random() * 2.6 + 0.9;
+          particles.push({
+            x,
+            y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            alpha: 1,
+            decay: Math.random() * 0.008 + 0.006,
+            color: Math.random() > 0.35 ? baseColor : FIREWORK_COLORS[Math.floor(Math.random() * FIREWORK_COLORS.length)],
+            size: Math.random() * 2.8 + 1.5,
+            gravity: 0.01625,
+            isConfetti: Math.random() > 0.72,
+            rotation: Math.random() * 360,
+            vRot: (Math.random() - 0.5) * 5
+          });
+        }
+      }
+
+      /**
+       * 连续绽放多朵盛大烟花
+       */
+      function launchFireworksShow(bursts = 6) {
+        for (let i = 0; i < bursts; i++) {
+          setTimeout(() => {
+            const x = canvas.width * (0.18 + Math.random() * 0.64);
+            const y = canvas.height * (0.15 + Math.random() * 0.42);
+            createFirework(x, y, 56);
+          }, i * 640);
+        }
+      }
+
+      function animateFx() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        // 绘制漂浮暖光微粒
+        ambientStars.forEach((s) => {
+          s.x += s.vx;
+          s.y += s.vy;
+          s.phase += 0.015;
+          if (s.y < -10) s.y = canvas.height + 10;
+          if (s.x < -10) s.x = canvas.width + 10;
+          if (s.x > canvas.width + 10) s.x = -10;
+
+          const currentAlpha = s.alpha * (0.65 + 0.35 * Math.sin(s.phase));
+          ctx.save();
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fillStyle = isCelebrationMode
+            ? `rgba(255, 226, 154, ${currentAlpha})`
+            : `rgba(217, 155, 38, ${currentAlpha * 0.65})`;
+          ctx.fill();
+          ctx.restore();
+        });
+
+        // 更新并绘制烟花与彩带粒子
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const p = particles[i];
+          p.vx *= 0.985;
+          p.vy *= 0.985;
+          p.vy += p.gravity;
+          p.x += p.vx;
+          p.y += p.vy;
+          p.alpha -= p.decay;
+          p.rotation += p.vRot;
+
+          if (p.alpha <= 0) {
+            particles.splice(i, 1);
+            continue;
+          }
+
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, p.alpha);
+          ctx.translate(p.x, p.y);
+          if (p.isConfetti) {
+            ctx.rotate((p.rotation * Math.PI) / 180);
+            ctx.fillStyle = p.color;
+            ctx.fillRect(-p.size * 1.3, -p.size * 0.7, p.size * 2.6, p.size * 1.4);
+          } else {
+            ctx.beginPath();
+            ctx.arc(0, 0, p.size, 0, Math.PI * 2);
+            ctx.fillStyle = p.color;
+            ctx.shadowBlur = 8;
+            ctx.shadowColor = p.color;
+            ctx.fill();
+          }
+          ctx.restore();
+        }
+
+        requestAnimationFrame(animateFx);
+      }
+      animateFx();
+
+      // 点击页面任意位置绽放小烟花
+      document.addEventListener('click', (e) => {
+        // 如果点击的是按钮或输入框等交互控件，不重复触发背景烟花
+        if (e.target.closest('button, input, a, #wish-modal-box')) return;
+        createFirework(e.clientX, e.clientY, 34);
+      });
+
+      document.getElementById('fireworks-burst-btn').addEventListener('click', (e) => {
+        e.stopPropagation();
+        launchFireworksShow(7);
+      });
+
+      /* =========================================================================
+       * 4. Web Audio API 八音盒《祝你生日快乐》旋律合成器
+       * ========================================================================= */
+      const musicToggleBtn = document.getElementById('music-toggle-btn');
+      const musicIcon = document.getElementById('music-icon');
+      const musicLabel = document.getElementById('music-label');
+
+      let audioCtx = null;
+      let isPlayingMusic = false;
+      let melodyTimer = null;
+
+      // 《祝你生日快乐》音符频率表 (G大调柔和八音盒音区)
+      const HAPPY_BIRTHDAY_NOTES = [
+        { freq: 392.00, dur: 0.38 }, // G4 祝
+        { freq: 392.00, dur: 0.22 }, // G4 你
+        { freq: 440.00, dur: 0.60 }, // A4 生
+        { freq: 392.00, dur: 0.60 }, // G4 日
+        { freq: 523.25, dur: 0.60 }, // C5 快
+        { freq: 493.88, dur: 1.05 }, // B4 乐
+
+        { freq: 392.00, dur: 0.38 }, // G4 祝
+        { freq: 392.00, dur: 0.22 }, // G4 你
+        { freq: 440.00, dur: 0.60 }, // A4 生
+        { freq: 392.00, dur: 0.60 }, // G4 日
+        { freq: 587.33, dur: 0.60 }, // D5 快
+        { freq: 523.25, dur: 1.05 }, // C5 乐
+
+        { freq: 392.00, dur: 0.38 }, // G4 祝
+        { freq: 392.00, dur: 0.22 }, // G4 你
+        { freq: 783.99, dur: 0.60 }, // G5 生
+        { freq: 659.25, dur: 0.60 }, // E5 日
+        { freq: 523.25, dur: 0.60 }, // C5 快
+        { freq: 493.88, dur: 0.60 }, // B4 乐
+        { freq: 440.00, dur: 1.05 }, // A4 呀
+
+        { freq: 698.46, dur: 0.38 }, // F5 祝
+        { freq: 698.46, dur: 0.22 }, // F5 你
+        { freq: 659.25, dur: 0.60 }, // E5 生
+        { freq: 523.25, dur: 0.60 }, // C5 日
+        { freq: 587.33, dur: 0.60 }, // D5 快
+        { freq: 523.25, dur: 1.25 }  // C5 乐
+      ];
+
+      function playMusicBoxNote(freq, duration) {
+        if (!audioCtx || !isPlayingMusic) return;
+        const now = audioCtx.currentTime;
+
+        // 主音振荡器（正弦波模拟清脆八音盒）
+        const osc = audioCtx.createOscillator();
+        // 泛音振荡器（高八度微弱泛音增加晶莹感）
+        const harmonic = audioCtx.createOscillator();
+        const gainNode = audioCtx.createGain();
+        const harmGain = audioCtx.createGain();
+
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, now);
+
+        harmonic.type = 'triangle';
+        harmonic.frequency.setValueAtTime(freq * 2, now);
+
+        // 八音盒包络：瞬时起音 + 自然余音衰减
+        gainNode.gain.setValueAtTime(0.001, now);
+        gainNode.gain.linearRampToValueAtTime(0.16, now + 0.02);
+        gainNode.gain.exponentialRampToValueAtTime(0.0008, now + duration + 0.45);
+
+        harmGain.gain.setValueAtTime(0.001, now);
+        harmGain.gain.linearRampToValueAtTime(0.03, now + 0.015);
+        harmGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.25);
+
+        osc.connect(gainNode);
+        harmonic.connect(harmGain);
+        harmGain.connect(gainNode);
+        gainNode.connect(audioCtx.destination);
+
+        osc.start(now);
+        harmonic.start(now);
+        osc.stop(now + duration + 0.5);
+        harmonic.stop(now + 0.3);
+      }
+
+      function scheduleMelodyLoop(index = 0) {
+        if (!isPlayingMusic) return;
+        const note = HAPPY_BIRTHDAY_NOTES[index];
+        playMusicBoxNote(note.freq, note.dur);
+
+        const nextIndex = (index + 1) % HAPPY_BIRTHDAY_NOTES.length;
+        const pauseMs = note.dur * 1000 + (nextIndex === 0 ? 1200 : 70);
+        melodyTimer = setTimeout(() => scheduleMelodyLoop(nextIndex), pauseMs);
+      }
+
+      function toggleMusic() {
+        if (!audioCtx) {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          audioCtx = new AudioContextClass();
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+
+        isPlayingMusic = !isPlayingMusic;
+        if (isPlayingMusic) {
+          musicIcon.textContent = '🎶';
+          musicLabel.textContent = '正在播放八音盒';
+          musicToggleBtn.classList.add('ring-2', 'ring-amber-400');
+          scheduleMelodyLoop(0);
+        } else {
+          musicIcon.textContent = '🎵';
+          musicLabel.textContent = '八音盒旋律';
+          musicToggleBtn.classList.remove('ring-2', 'ring-amber-400');
+          clearTimeout(melodyTimer);
+        }
+      }
+
+      musicToggleBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        toggleMusic();
+      });
+
+      /* =========================================================================
+       * 5. 吹蜡烛许愿互动 & 麦克风吹气检测彩蛋
+       * ========================================================================= */
+      const flames = document.querySelectorAll('.candle-flame');
+      const smokeAnchors = document.querySelectorAll('.smoke-anchor');
+      const cakeHalo = document.getElementById('cake-halo');
+      const blowCandlesBtn = document.getElementById('blow-candles-btn');
+      const relightCandlesBtn = document.getElementById('relight-candles-btn');
+      const candlesContainer = document.getElementById('candles-container');
+      const micBlowBtn = document.getElementById('mic-blow-btn');
+      const micStatus = document.getElementById('mic-status');
+
+      let candlesBlown = false;
+      let micStream = null;
+      let isListeningMic = false;
+
+      function spawnSmoke(anchor) {
+        for (let i = 0; i < 4; i++) {
+          setTimeout(() => {
+            const puff = document.createElement('div');
+            puff.className = 'smoke-puff';
+            puff.style.left = `${(Math.random() - 0.5) * 6}px`;
+            anchor.appendChild(puff);
+            setTimeout(() => puff.remove(), 5000);
+          }, i * 360);
+        }
+      }
+
+      function blowOutCandles() {
+        if (candlesBlown) return;
+        candlesBlown = true;
+
+        flames.forEach((flame) => flame.classList.add('blown-out'));
+        smokeAnchors.forEach((anchor) => spawnSmoke(anchor));
+        cakeHalo.style.opacity = '0';
+
+        blowCandlesBtn.classList.add('hidden');
+        relightCandlesBtn.classList.remove('hidden');
+
+        // 停止麦克风监听（如开启）
+        stopMicListening();
+
+        // 绽放礼花并弹出专属生日贺卡
+        launchFireworksShow(6);
+        setTimeout(() => {
+          openWishModal(
+            '🎂',
+            '烛光已熄，心愿必达！',
+            '“愿小苏老师岁岁常欢愉，万事皆胜意”',
+            '生日蜡烛已经吹灭，袅袅青烟带着大家的美好祝愿飞向星河。祝小苏老师在 12 月 15 日及往后的每一天里，工作顺心、准点下班、暴富暴美、快乐常伴！'
+          );
+        }, 1400);
+      }
+
+      function relightCandles() {
+        candlesBlown = false;
+        flames.forEach((flame) => flame.classList.remove('blown-out'));
+        cakeHalo.style.opacity = '1';
+        blowCandlesBtn.classList.remove('hidden');
+        relightCandlesBtn.classList.add('hidden');
+      }
+
+      blowCandlesBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        blowOutCandles();
+      });
+
+      candlesContainer.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (!candlesBlown) {
+          blowOutCandles();
+        }
+      });
+
+      relightCandlesBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        relightCandles();
+      });
+
+      // 麦克风吹气彩蛋检测（失败或拒绝权限时平滑提示降级）
+      function stopMicListening() {
+        isListeningMic = false;
+        if (micStream) {
+          micStream.getTracks().forEach((t) => t.stop());
+          micStream = null;
+        }
+        micBlowBtn.textContent = '🎙️ 开启吹气感应彩蛋';
+      }
+
+      async function toggleMicBlow() {
+        if (candlesBlown) {
+          relightCandles();
+        }
+        if (isListeningMic) {
+          stopMicListening();
+          micStatus.textContent = '已关闭麦克风吹气感应，您仍可直接点击蜡烛许愿~';
+          return;
+        }
+
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+          micStatus.textContent = '当前浏览器不支持麦克风吹气检测，请直接点击“吹灭蜡烛许愿”按钮哦~';
+          return;
+        }
+
+        try {
+          micStatus.textContent = '正在请求麦克风权限，请对着麦克风轻轻吹一口气...';
+          micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          const micCtx = new AudioContextClass();
+          const source = micCtx.createMediaStreamSource(micStream);
+          const analyser = micCtx.createAnalyser();
+          analyser.fftSize = 512;
+          analyser.smoothingTimeConstant = 0.6;
+          source.connect(analyser);
+
+          const dataArray = new Uint8Array(analyser.frequencyBinCount);
+          isListeningMic = true;
+          micBlowBtn.textContent = '🎙️ 正在聆听吹气...';
+          micStatus.innerHTML = '已开启！请对着麦克风吹气（气流感应 ≥ 55% 即可吹灭）<span class="inline-block ml-2 align-middle w-24 h-2 bg-amber-900/15 rounded-full overflow-hidden"><span id="blow-meter-bar" class="block h-full w-0 bg-gradient-to-r from-amber-400 to-rose-500 transition-all duration-75"></span></span>';
+
+          let blowFrames = 0;
+          function detectBlow() {
+            if (!isListeningMic || candlesBlown) {
+              micCtx.close().catch(() => {});
+              return;
+            }
+            analyser.getByteFrequencyData(dataArray);
+            // 计算低中频气流能量均值
+            let sum = 0;
+            const binCount = Math.min(36, dataArray.length);
+            for (let i = 0; i < binCount; i++) {
+              sum += dataArray[i];
+            }
+            const avg = sum / binCount;
+            const pct = Math.min(100, Math.round((avg / 65) * 100));
+            const meterEl = document.getElementById('blow-meter-bar');
+            if (meterEl) {
+              meterEl.style.width = `${pct}%`;
+            }
+
+            if (avg > 55) {
+              blowFrames += 1;
+            } else {
+              blowFrames = Math.max(0, blowFrames - 1);
+            }
+
+            if (avg > 82 || blowFrames >= 3) {
+              micStatus.textContent = '呼——成功吹灭蜡烛啦！✨';
+              blowOutCandles();
+              micCtx.close().catch(() => {});
+              return;
+            }
+            requestAnimationFrame(detectBlow);
+          }
+          detectBlow();
+        } catch (err) {
+          stopMicListening();
+          micStatus.textContent = '未获取到麦克风权限（已平滑切换为点击模式，点击蜡烛即可吹灭哦~）';
+        }
+      }
+
+      micBlowBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        toggleMicBlow();
+      });
+
+      /* =========================================================================
+       * 6. 弹窗 Modal 控制 & 拆礼物盲盒互动
+       * ========================================================================= */
+      const wishModal = document.getElementById('wish-modal');
+      const wishModalBox = document.getElementById('wish-modal-box');
+      const modalEmoji = document.getElementById('modal-emoji');
+      const modalTitle = document.getElementById('modal-title');
+      const modalPoem = document.getElementById('modal-poem');
+      const modalDesc = document.getElementById('modal-desc');
+
+      function openWishModal(emoji, title, poem, desc) {
+        modalEmoji.textContent = emoji;
+        modalTitle.textContent = title;
+        modalPoem.textContent = poem;
+        modalDesc.textContent = desc;
+
+        wishModal.classList.remove('hidden');
+        wishModal.classList.add('flex');
+        requestAnimationFrame(() => {
+          wishModalBox.classList.remove('scale-95', 'opacity-0');
+          wishModalBox.classList.add('scale-100', 'opacity-100');
+        });
+      }
+
+      function closeWishModal() {
+        wishModalBox.classList.remove('scale-100', 'opacity-100');
+        wishModalBox.classList.add('scale-95', 'opacity-0');
+        setTimeout(() => {
+          wishModal.classList.add('hidden');
+          wishModal.classList.remove('flex');
+        }, 200);
+      }
+
+      document.getElementById('close-modal-btn').addEventListener('click', closeWishModal);
+      document.getElementById('modal-confirm-btn').addEventListener('click', closeWishModal);
+      wishModal.addEventListener('click', (e) => {
+        if (e.target === wishModal) closeWishModal();
+      });
+
+      // 绑定四个礼物盒点击事件：首次拆开切换为已打开状态并展示盲盒内容，再次点击可重温详情弹窗
+      const giftBoxes = document.querySelectorAll('.gift-box');
+      const giftProgressBadge = document.getElementById('gift-progress-badge');
+
+      function updateGiftProgress() {
+        const openedCount = document.querySelectorAll('.gift-box.opened').length;
+        if (giftProgressBadge) {
+          giftProgressBadge.textContent = openedCount === giftBoxes.length
+            ? `🎉 全部 ${giftBoxes.length} 个盲盒已拆开 · 好运已集齐！`
+            : `惊喜盲盒 · 已拆开 ${openedCount} / ${giftBoxes.length}`;
+        }
+      }
+
+      giftBoxes.forEach((box) => {
+        box.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const rect = box.getBoundingClientRect();
+          const isFirstOpen = !box.classList.contains('opened');
+
+          if (isFirstOpen) {
+            box.classList.add('opened');
+            const closedView = box.querySelector('.gift-closed-view');
+            const openedView = box.querySelector('.gift-opened-view');
+            if (closedView) closedView.classList.add('hidden');
+            if (openedView) {
+              openedView.classList.remove('hidden');
+              openedView.classList.add('flex');
+            }
+            updateGiftProgress();
+            createFirework(rect.left + rect.width / 2, rect.top + rect.height / 2, 48);
+          } else {
+            createFirework(rect.left + rect.width / 2, rect.top + rect.height / 2, 24);
+          }
+
+          const icon = box.dataset.openedIcon || '🎁';
+          openWishModal(
+            icon,
+            box.dataset.title,
+            box.dataset.poem,
+            box.dataset.desc
+          );
+        });
+      });
+
+      /* =========================================================================
+       * 7. 师生祝福便利贴墙互动（预设祝福 + 自定义发表 + 点赞比心）
+       * ========================================================================= */
+      const wishesGrid = document.getElementById('wishes-grid');
+      const wishForm = document.getElementById('wish-form');
+      const senderNameInput = document.getElementById('sender-name');
+      const wishContentInput = document.getElementById('wish-content');
+      const colorSwatches = document.querySelectorAll('.color-swatch');
+
+      let selectedColor = 'amber';
+
+      const NOTE_THEMES = {
+        amber: 'bg-[#FFF5D6] text-[#4A3818] border-amber-300/70',
+        rose: 'bg-[#FFE8EC] text-[#4F242D] border-rose-300/70',
+        mint: 'bg-[#E5F7EE] text-[#1E4634] border-emerald-300/70',
+        lavender: 'bg-[#F0E9FF] text-[#352654] border-purple-300/70'
+      };
+
+      const INITIAL_WISHES = [
+        {
+          id: 1,
+          name: '齐怀瑾',
+          content: '苏老师心不老，人不老，永远18岁！愿新的一岁继续自带高光，天天开心，万事胜意～',
+          color: 'rose',
+          likes: 66,
+          liked: true,
+          rotate: '-1.5deg'
+        },
+        {
+          id: 2,
+          name: '全体小伙伴',
+          content: '有你在的团队总是充满安全感和欢笑！祝宝藏同事小苏老师 12 月 15 日生日快乐，新的一岁继续一起闪闪发光！',
+          color: 'amber',
+          likes: 52,
+          liked: false,
+          rotate: '1.2deg'
+        },
+        {
+          id: 3,
+          name: '隔壁工位搭子',
+          content: '感谢平时互相投喂的零食和咖啡续命！祝小苏老师生日快乐，愿你永远吃不胖、睡得香，烦恼统统退散！',
+          color: 'mint',
+          likes: 38,
+          liked: false,
+          rotate: '-1deg'
+        },
+        {
+          id: 4,
+          name: '项目最佳拍档',
+          content: '和小苏老师配合工作真的太丝滑啦！新的一岁祝你需求一遍过、方案全通过，升职加薪一路绿灯！',
+          color: 'lavender',
+          likes: 41,
+          liked: false,
+          rotate: '1.5deg'
+        },
+        {
+          id: 5,
+          name: '下午茶小分队',
+          content: '12月15日是冬天里最温暖的一天，因为这是小苏老师的生日！今晚蛋糕管够，祝你天天开心，快乐加倍~',
+          color: 'amber',
+          likes: 29,
+          liked: false,
+          rotate: '0.8deg'
+        },
+        {
+          id: 6,
+          name: '摸鱼互助联盟',
+          content: '愿小苏老师新的一岁远离加班、准点打卡，把生活过成自己喜欢的样子，自由自在、元气满满！',
+          color: 'rose',
+          likes: 34,
+          liked: false,
+          rotate: '-1.2deg'
+        }
+      ];
+
+      let wishesList = [...INITIAL_WISHES];
+
+      // 切换便签纸颜色
+      colorSwatches.forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          selectedColor = btn.dataset.color;
+          colorSwatches.forEach((b) => {
+            b.classList.remove('border-amber-500', 'scale-110');
+            b.classList.add('border-transparent');
+          });
+          btn.classList.remove('border-transparent');
+          btn.classList.add('border-amber-500', 'scale-110');
+        });
+      });
+
+      function escapeHtml(str) {
+        const div = document.createElement('div');
+        div.textContent = str;
+        return div.innerHTML;
+      }
+
+      function renderWishes() {
+        wishesGrid.innerHTML = '';
+        wishesList.forEach((item) => {
+          const themeClass = NOTE_THEMES[item.color] || NOTE_THEMES.amber;
+          const card = document.createElement('article');
+          card.className = `sticky-note rounded-2xl p-5 border shadow-md flex flex-col justify-between gap-4 relative ${themeClass}`;
+          card.style.transform = `rotate(${item.rotate})`;
+
+          card.innerHTML = `
+            <!-- 顶部图钉装饰 -->
+            <div class="w-3 h-3 rounded-full bg-rose-400/80 shadow-inner mx-auto -mt-2"></div>
+            <p class="text-sm sm:text-base leading-relaxed font-serif">
+              “${escapeHtml(item.content)}”
+            </p>
+            <div class="flex items-center justify-between pt-2 border-t border-black/10 text-xs font-sans">
+              <span class="font-semibold opacity-80">—— ${escapeHtml(item.name)}</span>
+              <button type="button" data-id="${item.id}"
+                class="like-btn inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/70 hover:bg-white text-rose-600 font-semibold shadow-sm transition active:scale-90">
+                <span>${item.liked ? '❤️' : '🤍'}</span>
+                <span>${item.likes}</span>
+              </button>
+            </div>
+          `;
+          wishesGrid.appendChild(card);
+        });
+
+        // 绑定点赞事件
+        document.querySelectorAll('.like-btn').forEach((btn) => {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const id = Number(btn.dataset.id);
+            const target = wishesList.find((w) => w.id === id);
+            if (target) {
+              target.liked = !target.liked;
+              target.likes += target.liked ? 1 : -1;
+              if (target.liked) {
+                const rect = btn.getBoundingClientRect();
+                createFirework(rect.left + rect.width / 2, rect.top, 18);
+              }
+              renderWishes();
+            }
+          });
+        });
+      }
+
+      wishForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const content = wishContentInput.value.trim();
+        if (!content) return;
+
+        const name = senderNameInput.value.trim() || '神秘同事';
+        const rotations = ['-1.4deg', '1.1deg', '-0.8deg', '1.5deg', '0.6deg'];
+        const randomRotate = rotations[Math.floor(Math.random() * rotations.length)];
+
+        wishesList.unshift({
+          id: Date.now(),
+          name,
+          content,
+          color: selectedColor,
+          likes: 1,
+          liked: true,
+          rotate: randomRotate
+        });
+
+        wishContentInput.value = '';
+        renderWishes();
+        launchFireworksShow(3);
+      });
+
+      renderWishes();
+
+      // 页面加载后自动启动 Apple Keynote 俏皮开场秀
+      startKeynoteSequence();
+    })();
+  </script>
+</body>
+</html>
